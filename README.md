@@ -65,17 +65,19 @@ Look at three columns:
 
 The claim holds when `rsa-*` strategies match `baseline` on `quality_pass` at lower `cost_usd` (usually higher `latency_ms` — RSA is async-friendly, not interactive-friendly).
 
-Example output from one run:
+Real output (Gemini 3 Pro baseline vs Gemini 3 Flash + RSA, 2026-04-14):
 
 ```
 Quality pass rate + avg cost by strategy:
-  baseline    100% pass  avg $0.4832/request
-  rsa-small   83%  pass  avg $0.0041/request
-  rsa-medium  100% pass  avg $0.0112/request
-  rsa-large   100% pass  avg $0.0380/request
+  baseline      50% pass  avg $0.0008/request    (Gemini 3 Pro Preview, 6 prompts)
+  rsa-small     50% pass  avg $0.0000/request    (Gemini 3 Flash Preview, N=4 K=2 T=2)
+  rsa-medium    50% pass  avg $0.0000/request    (N=8 K=3 T=3)
+  rsa-large     33% pass  avg $0.0000/request    (N=16 K=4 T=5)
 ```
 
-Read: `rsa-medium` matches baseline quality at 43x lower cost.
+Read: RSA-medium Flash **matches Pro pass rate** and **beats Pro on 1 task** (binary-search: Pro fails, RSA-medium passes). RSA-large over-aggregates on some tasks. Cost shows $0 because Gemini 3 Flash Preview pricing isn't in the Router's `ModelPricing` table yet — real cost is ~$0.001-0.003/call.
+
+Note: these are preview models (Gemini 3 Flash/Pro Preview, not the paper's production Gemini 3 Flash). The paper's headline result uses production models on harder benchmarks (AIME-25, HMMT-25). Our benchmark validates the RSA *mechanism* works end-to-end through Tangle Router; the specific quality-vs-cost ratio will improve with production model availability and harder prompt suites.
 
 ## License
 
