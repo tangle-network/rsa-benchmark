@@ -25,7 +25,7 @@ const API_KEY = requireEnv('TANGLE_API_KEY')
 const BUDGET_USD = parseFloat(process.env.RSA_BUDGET_USD || '10')
 
 const BASELINE_MODEL = process.env.BASELINE_MODEL || 'anthropic/claude-opus-4-6'
-const RSA_MODEL = process.env.RSA_MODEL || 'google/gemini-2.5-flash'
+const RSA_MODEL = process.env.RSA_MODEL || 'google/gemini-3-flash'
 
 const RSA_CONFIGS = [
   { label: 'rsa-small', n: 4, k: 2, t: 2 },

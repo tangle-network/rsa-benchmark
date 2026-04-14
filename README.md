@@ -19,7 +19,7 @@ echo "RSA_BUDGET_USD=10" >> .env
 
 # Pick your models (optional — defaults shown)
 echo "BASELINE_MODEL=anthropic/claude-opus-4-6" >> .env
-echo "RSA_MODEL=google/gemini-2.5-flash" >> .env
+echo "RSA_MODEL=google/gemini-3-flash" >> .env
 
 # Run
 pnpm bench:all
