@@ -1,0 +1,22 @@
+{
+  "name": "rsa-benchmark",
+  "version": "0.1.0",
+  "description": "Reproducible benchmark: Recursive Self-Aggregation (RSA) on Tangle Router vs single-shot inference.",
+  "type": "module",
+  "scripts": {
+    "bench:math": "tsx src/bench.ts --suite math",
+    "bench:code": "tsx src/bench.ts --suite code",
+    "bench:all": "tsx src/bench.ts --suite all",
+    "verify": "tsx src/verify-budget.ts"
+  },
+  "dependencies": {
+    "@tangle-network/tcloud": "^0.1.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": { "node": ">=20" }
+}
